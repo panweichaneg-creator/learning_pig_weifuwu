@@ -1,0 +1,10 @@
+spring:
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: order-biz
+              uri: lb://order-biz
+              predicates:
+                - Path=/order/**

@@ -16,5 +16,6 @@
 	<modules>
 		<module>product-api</module>
 		<module>product-biz</module>
+		<module>order-biz</module>
 	</modules>
 </project>

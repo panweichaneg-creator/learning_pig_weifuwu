@@ -1,6 +1,6 @@
     # PIG 商品微服务
 
-商品服务以 PIG `v3.9.2` 为基础，代码分为 `product-api`（领域模型、DTO/VO）和 `product-biz`（JPA、服务层和 HTTP API）。该服务独立使用 MySQL `product` 数据库，不会改动智慧零售单体工程。
+商品服务以 PIG `v3.9.2` 为基础，代码分为 `product-api`（领域模型、DTO/VO）和 `product-biz`（JPA、服务层和 HTTP API）。该服务独立使用 MySQL `product` 数据库，不会改动智慧零售单体工程。`order-biz` 是同一 Maven 聚合项目中的独立订单微服务示例，使用自己的数据库；启动和配置方式见 [order-biz README](./order-biz/README.md)。
 
 ## 构建
 
