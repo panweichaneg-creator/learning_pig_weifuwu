@@ -123,6 +123,22 @@ services:
     networks:
       - spring_cloud_default
 
+  behav-biz:
+    build:
+      context: ./behav/behav-biz
+    restart: always
+    ports:
+      - "8010:8010"
+    environment:
+      BI_NACOS_ADDR: ${BI_NACOS_ADDR:-10.38.172.216:8848}
+      BEHAV_DISCOVERY_IP: ${BEHAV_DISCOVERY_IP:-}
+      PAY_BIZ_URL: ${PAY_BIZ_URL:-http://10.33.24.109:9998/pay}
+    container_name: behav-biz
+    hostname: behav-biz
+    image: behav-biz
+    networks:
+      - spring_cloud_default
+
 networks:
   spring_cloud_default:
     name:  spring_cloud_default

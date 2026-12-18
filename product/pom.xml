@@ -17,5 +17,6 @@
 		<module>product-api</module>
 		<module>product-biz</module>
 		<module>order-biz</module>
+		<module>trading-caller-example</module>
 	</modules>
 </project>

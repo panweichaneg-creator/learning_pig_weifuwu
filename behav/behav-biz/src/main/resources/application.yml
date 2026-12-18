@@ -1,0 +1,17 @@
+server:
+  port: ${SERVER_PORT:8010}
+
+spring:
+  application:
+    name: behav-biz
+  cloud:
+    nacos:
+      discovery:
+        server-addr: ${BI_NACOS_ADDR:10.38.172.216:8848}
+        namespace: ${NACOS_NAMESPACE:public}
+        group: ${NACOS_GROUP:DEFAULT_GROUP}
+        ip: ${BEHAV_DISCOVERY_IP:}
+        fail-fast: false
+
+pay-biz:
+  url: ${PAY_BIZ_URL:http://10.33.24.109:9998/pay}
