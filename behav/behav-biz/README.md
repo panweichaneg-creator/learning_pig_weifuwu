@@ -39,20 +39,6 @@ Swagger UI：`http://127.0.0.1:8010/swagger-ui/index.html`；OpenAPI JSON：`htt
 }
 ```
 
-## Docker Compose
-
-设置组内 Nacos 地址和当前宿主机的局域网 IPv4，再在项目根目录构建并启动 BEHAV：
-
-```powershell
-$env:BI_NACOS_ADDR = '10.38.172.216:8848'
-$env:BEHAV_DISCOVERY_IP = '本机局域网IPv4地址'
-mvn -pl behav/behav-biz -am package
-docker compose build behav-biz
-docker compose up -d behav-biz
-```
-
-服务地址为 `http://127.0.0.1:8010`。
-
 ### BI / Nacos 配置
 
 BI 接入默认使用 `10.38.172.216:8848`、namespace `public`、group `DEFAULT_GROUP`。部署时必须把 `BEHAV_DISCOVERY_IP` 设置为运行 BEHAV 的宿主机局域网 IP，确保 Nacos 中注册的实例能被其他组员访问。Nacos 不可达时，BEHAV 仍可启动并提供本地 HTTP 接口，但 Nacos 服务发现和 BI 联调不可用。BEHAV 没有启用 PIG Resource Server，接口不要求登录 Token。

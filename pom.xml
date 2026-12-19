@@ -93,13 +93,7 @@
 	</dependencies>
 
 	<modules>
-		<module>pig-register</module>
-		<module>pig-gateway</module>
-		<module>pig-auth</module>
-		<module>pig-upms</module>
 		<module>pig-common</module>
-		<module>pig-visual</module>
-		<module>product</module>
 		<module>behav</module>
 	</modules>
 
@@ -312,12 +306,6 @@
 				<!-- 默认环境 -->
 				<activeByDefault>true</activeByDefault>
 			</activation>
-		</profile>
-		<profile>
-			<id>boot</id>
-			<modules>
-				<module>pig-boot</module>
-			</modules>
 		</profile>
 		<!-- 自动激活，针对 lombok 注解增强-->
 		<profile>
