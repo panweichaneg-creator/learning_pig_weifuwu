@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+		 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+		 xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<parent>
+		<groupId>com.example.center</groupId>
+		<artifactId>center-nacos</artifactId>
+		<version>1.0.0</version>
+	</parent>
+
+	<artifactId>nacos-register</artifactId>
+	<name>nacos-register</name>
+	<description>单机内嵌 Derby 的 Nacos 注册中心/控制台</description>
+
+	<dependencies>
+		<dependency>
+			<groupId>io.github.pig-mesh.nacos</groupId>
+			<artifactId>nacos-console</artifactId>
+			<version>${nacos.version}</version>
+			<exclusions>
+				<exclusion>
+					<groupId>com.alipay.sofa</groupId>
+					<artifactId>hessian</artifactId>
+				</exclusion>
+			</exclusions>
+		</dependency>
+		<dependency>
+			<groupId>io.github.pig-mesh.nacos</groupId>
+			<artifactId>nacos-server</artifactId>
+			<version>${nacos.version}</version>
+		</dependency>
+		<!-- 单机模式内置 Derby 数据库驱动 -->
+		<dependency>
+			<groupId>org.apache.derby</groupId>
+			<artifactId>derby</artifactId>
+			<version>10.14.2.0</version>
+		</dependency>
+	</dependencies>
+
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-maven-plugin</artifactId>
+			</plugin>
+		</plugins>
+	</build>
+</project>
