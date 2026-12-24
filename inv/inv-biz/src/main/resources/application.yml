@@ -1,0 +1,20 @@
+server:
+  port: ${INV_SERVER_PORT:@inv.server-port@}
+
+spring:
+  application:
+    name: inv-biz
+  cloud:
+    nacos:
+      discovery:
+        server-addr: ${BI_NACOS_ADDR:@nacos.addr@}
+        namespace: ${NACOS_NAMESPACE:@nacos.namespace@}
+        group: ${NACOS_GROUP:@nacos.group@}
+        ip: ${INV_DISCOVERY_IP:@discovery.ip@}
+        fail-fast: false
+
+# 说明：本工程未引入 nacos discovery starter（保持零私有依赖），
+# 上面的配置块仅为与全组配置风格保持一致；INV 通过 Feign 调 PROD，
+# prod-biz.url 为空时按服务名 prod-biz 走 Nacos 发现，也可直连。
+prod-biz:
+  url: ${PROD_BIZ_URL:}
