@@ -1,0 +1,23 @@
+server:
+  port: ${ORDER_SERVER_PORT:@order.server-port@}
+
+spring:
+  application:
+    name: order-biz
+  cloud:
+    nacos:
+      discovery:
+        server-addr: ${BI_NACOS_ADDR:@nacos.addr@}
+        namespace: ${NACOS_NAMESPACE:@nacos.namespace@}
+        group: ${NACOS_GROUP:@nacos.group@}
+        ip: ${ORDER_DISCOVERY_IP:@discovery.ip@}
+        fail-fast: false
+
+# ORDER 通过 Feign 调用 MEMBER/INV/MKT；url 为空时按服务名走发现，
+# 演示时建议直连（Nacos 未接也不影响下单核心链路）：
+member-biz:
+  url: ${MEMBER_BIZ_URL:}
+inv-biz:
+  url: ${INV_BIZ_URL:}
+mkt-biz:
+  url: ${MKT_BIZ_URL:}

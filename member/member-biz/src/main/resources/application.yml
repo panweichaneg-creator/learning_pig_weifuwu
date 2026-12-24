@@ -1,0 +1,14 @@
+server:
+  port: ${MEMBER_SERVER_PORT:@member.server-port@}
+
+spring:
+  application:
+    name: member-biz
+  cloud:
+    nacos:
+      discovery:
+        server-addr: ${BI_NACOS_ADDR:@nacos.addr@}
+        namespace: ${NACOS_NAMESPACE:@nacos.namespace@}
+        group: ${NACOS_GROUP:@nacos.group@}
+        ip: ${MEMBER_DISCOVERY_IP:@discovery.ip@}
+        fail-fast: false

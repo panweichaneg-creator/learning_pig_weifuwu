@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+		 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+		 xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<groupId>com.pig4cloud</groupId>
+	<artifactId>number-c-parent</artifactId>
+	<version>1.0.0</version>
+	<packaging>pom</packaging>
+	<description>组员C：ORDER 订单交易 + MEMBER 会员管理（智慧零售平台课程项目，独立构建，不依赖 pig 根 pom）</description>
+
+	<properties>
+		<java.version>17</java.version>
+		<maven.compiler.source>17</maven.compiler.source>
+		<maven.compiler.target>17</maven.compiler.target>
+		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+		<!-- 小组统一网络配置：IP/端口集中放在根目录 network.properties，改一处全生效 -->
+		<nacos.properties.file>${maven.multiModuleProjectDirectory}/network.properties</nacos.properties.file>
+	</properties>
+
+	<modules>
+		<module>order/order-biz</module>
+		<module>member/member-biz</module>
+	</modules>
+
+	<build>
+		<resources>
+			<!-- 资源过滤使用 @key@ 分隔符，值来自根目录 network.properties -->
+			<resource>
+				<directory>src/main/resources</directory>
+				<filtering>true</filtering>
+			</resource>
+		</resources>
+		<pluginManagement>
+			<plugins>
+				<!-- 固定 surefire 3.x：Maven 自带的旧版不识别 JUnit 5，会导致测试被静默跳过 -->
+				<plugin>
+					<groupId>org.apache.maven.plugins</groupId>
+					<artifactId>maven-surefire-plugin</artifactId>
+					<version>3.5.2</version>
+				</plugin>
+			</plugins>
+		</pluginManagement>
+		<plugins>
+			<!-- 资源过滤 @xxx@ 占位符（Spring Boot 风格），聚合与子模块统一生效 -->
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-resources-plugin</artifactId>
+				<version>3.3.1</version>
+				<configuration>
+					<delimiters>
+						<delimiter>@</delimiter>
+					</delimiters>
+					<useDefaultDelimiters>false</useDefaultDelimiters>
+				</configuration>
+			</plugin>
+			<!-- 加载根目录 network.properties，使子模块 application.yml 中的 @nacos.addr@ 等占位符可被替换 -->
+			<plugin>
+				<groupId>org.codehaus.mojo</groupId>
+				<artifactId>properties-maven-plugin</artifactId>
+				<version>1.2.1</version>
+				<executions>
+					<execution>
+						<id>load-network-properties</id>
+						<phase>initialize</phase>
+						<goals>
+							<goal>read-project-properties</goal>
+						</goals>
+						<configuration>
+							<files>
+								<file>${nacos.properties.file}</file>
+							</files>
+							<quiet>true</quiet>
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
+		</plugins>
+	</build>
+</project>
