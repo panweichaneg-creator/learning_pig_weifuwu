@@ -1,0 +1,21 @@
+server:
+  port: ${SCM_SERVER_PORT:@scm.server-port@}
+
+spring:
+  application:
+    name: scm-biz
+  cloud:
+    nacos:
+      discovery:
+        server-addr: ${BI_NACOS_ADDR:@nacos.addr@}
+        namespace: ${NACOS_NAMESPACE:@nacos.namespace@}
+        group: ${NACOS_GROUP:@nacos.group@}
+        ip: ${SCM_DISCOVERY_IP:@discovery.ip@}
+        fail-fast: false
+
+# SCM 通过 Feign 调用 STORE（门店主数据）与 PROD（商品主数据）。
+# url 为空时按服务名走 Nacos 发现；配置了则直连 http://host:port，便于无注册中心联调。
+store-biz:
+  url: ${STORE_BIZ_URL:}
+prod-biz:
+  url: ${PROD_BIZ_URL:}

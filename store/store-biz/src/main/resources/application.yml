@@ -1,0 +1,17 @@
+server:
+  port: ${STORE_SERVER_PORT:@store.server-port@}
+
+spring:
+  application:
+    name: store-biz
+  cloud:
+    nacos:
+      discovery:
+        server-addr: ${BI_NACOS_ADDR:@nacos.addr@}
+        namespace: ${NACOS_NAMESPACE:@nacos.namespace@}
+        group: ${NACOS_GROUP:@nacos.group@}
+        ip: ${STORE_DISCOVERY_IP:@discovery.ip@}
+        fail-fast: false
+
+# 说明：当前工程未引入 nacos-discovery starter，上面的 spring.cloud.nacos.discovery
+# 只是占位配置（不影响启动）；后续接入注册中心时无需改 yml 结构。

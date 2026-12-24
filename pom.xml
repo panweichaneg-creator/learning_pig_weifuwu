@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  组员D 聚合工程：STORE(门店运营) + SCM(供应链) 两个微服务。
+  不挂 pig 根 pom，parent 直接引 spring-boot-starter-parent，保证可独立构建。
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+		 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+		 xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<parent>
+		<groupId>org.springframework.boot</groupId>
+		<artifactId>spring-boot-starter-parent</artifactId>
+		<version>3.5.7</version>
+		<relativePath/>
+	</parent>
+
+	<groupId>com.pig4cloud</groupId>
+	<artifactId>number-d-parent</artifactId>
+	<version>1.0.0</version>
+	<packaging>pom</packaging>
+	<description>组员D：STORE 门店运营 + SCM 供应链聚合工程（智慧零售平台课程项目）</description>
+
+	<modules>
+		<module>store/store-biz</module>
+		<module>scm/scm-biz</module>
+	</modules>
+
+	<properties>
+		<java.version>17</java.version>
+		<maven.compiler.source>17</maven.compiler.source>
+		<maven.compiler.target>17</maven.compiler.target>
+		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+		<springdoc.version>2.8.13</springdoc.version>
+		<surefire.plugin.version>3.5.2</surefire.plugin.version>
+		<!-- 小组统一网络配置：IP/端口集中放在根目录 network.properties，改一处全生效 -->
+		<nacos.properties.file>${maven.multiModuleProjectDirectory}/network.properties</nacos.properties.file>
+	</properties>
+
+	<dependencyManagement>
+		<dependencies>
+			<!-- Spring Cloud BOM：SCM 模块的 OpenFeign 依赖由此管版本（STORE 不引 Feign） -->
+			<dependency>
+				<groupId>org.springframework.cloud</groupId>
+				<artifactId>spring-cloud-dependencies</artifactId>
+				<version>2025.0.0</version>
+				<type>pom</type>
+				<scope>import</scope>
+			</dependency>
+			<dependency>
+				<groupId>org.springdoc</groupId>
+				<artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+				<version>${springdoc.version}</version>
+			</dependency>
+		</dependencies>
+	</dependencyManagement>
+
+	<build>
+		<!-- application.yml 中的 @nacos.addr@ 等占位符由资源过滤替换，值来自 network.properties -->
+		<resources>
+			<resource>
+				<directory>src/main/resources</directory>
+				<filtering>true</filtering>
+			</resource>
+		</resources>
+		<plugins>
+			<!-- 资源过滤使用 @key@ 分隔符（Spring Boot 风格），避免与 ${} 占位符冲突 -->
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-resources-plugin</artifactId>
+				<configuration>
+					<delimiters>
+						<delimiter>@</delimiter>
+					</delimiters>
+					<useDefaultDelimiters>false</useDefaultDelimiters>
+				</configuration>
+			</plugin>
+			<!-- 固定 surefire 3.x：Maven 老版本不识别 JUnit 5，会导致测试被静默跳过 -->
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-surefire-plugin</artifactId>
+				<version>${surefire.plugin.version}</version>
+			</plugin>
+			<!-- 加载根目录 network.properties，使子模块 application.yml 中的 @xxx@ 占位符可被替换 -->
+			<plugin>
+				<groupId>org.codehaus.mojo</groupId>
+				<artifactId>properties-maven-plugin</artifactId>
+				<version>1.2.1</version>
+				<executions>
+					<execution>
+						<id>load-network-properties</id>
+						<phase>initialize</phase>
+						<goals>
+							<goal>read-project-properties</goal>
+						</goals>
+						<configuration>
+							<files>
+								<file>${nacos.properties.file}</file>
+							</files>
+							<quiet>true</quiet>
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
+		</plugins>
+	</build>
+</project>
