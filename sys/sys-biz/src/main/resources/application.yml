@@ -1,0 +1,17 @@
+server:
+  port: ${SYS_SERVER_PORT:@sys.server-port@}
+
+spring:
+  application:
+    name: sys-biz
+  cloud:
+    nacos:
+      discovery:
+        server-addr: ${BI_NACOS_ADDR:@nacos.addr@}
+        namespace: ${NACOS_NAMESPACE:@nacos.namespace@}
+        group: ${NACOS_GROUP:@nacos.group@}
+        ip: ${SYS_DISCOVERY_IP:@discovery.ip@}
+        fail-fast: false
+
+# 说明：本工程为课程演示版，未引入 nacos discovery starter（保持零私有依赖），
+# 上面的配置块仅为与全组配置风格保持一致；Nacos 不可达不影响启动。

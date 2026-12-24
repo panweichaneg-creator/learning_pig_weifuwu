@@ -1,0 +1,20 @@
+server:
+  port: ${BI_SERVER_PORT:@bi.server-port@}
+
+spring:
+  application:
+    name: bi-biz
+  cloud:
+    nacos:
+      discovery:
+        server-addr: ${BI_NACOS_ADDR:@nacos.addr@}
+        namespace: ${NACOS_NAMESPACE:@nacos.namespace@}
+        group: ${NACOS_GROUP:@nacos.group@}
+        ip: ${BI_DISCOVERY_IP:@discovery.ip@}
+        fail-fast: false
+
+# BI 通过 Feign 调用 SYS 用户服务（/demo/remote-sys-user/{id} 连通性测试用）；
+# url 为空时按服务名 sys-biz 走负载均衡（当前未接 Nacos，演示时建议直连），
+# 配置示例：BI_SYS_BIZ_URL=http://127.0.0.1:8040
+sys-biz:
+  url: ${BI_SYS_BIZ_URL:}
