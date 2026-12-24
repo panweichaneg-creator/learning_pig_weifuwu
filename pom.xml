@@ -46,6 +46,8 @@
 		<docker.registry>registry.cn-shanghai.aliyuncs.com</docker.registry>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 		<maven-compiler-plugin.version>3.14.0</maven-compiler-plugin.version>
+		<!-- 小组统一网络配置：IP/端口集中放在根目录 network.properties，改一处全生效 -->
+		<nacos.properties.file>${maven.multiModuleProjectDirectory}/network.properties</nacos.properties.file>
 	</properties>
 
 	<!-- 以下依赖 全局所有的模块都会引入  -->
@@ -95,6 +97,7 @@
 	<modules>
 		<module>pig-common</module>
 		<module>behav</module>
+		<module>mkt</module>
 	</modules>
 
 	<dependencyManagement>
@@ -169,6 +172,24 @@
 		</resources>
 		<pluginManagement>
 			<plugins>
+				<!-- 资源过滤使用 @key@ 分隔符（Spring Boot 风格），值来自根目录 network.properties -->
+				<plugin>
+					<groupId>org.apache.maven.plugins</groupId>
+					<artifactId>maven-resources-plugin</artifactId>
+					<version>3.3.1</version>
+					<configuration>
+						<delimiters>
+							<delimiter>@</delimiter>
+						</delimiters>
+						<useDefaultDelimiters>false</useDefaultDelimiters>
+					</configuration>
+				</plugin>
+				<!-- 固定 surefire 3.x：Maven 自带的 2.17 不识别 JUnit 5，会导致测试被静默跳过 -->
+				<plugin>
+					<groupId>org.apache.maven.plugins</groupId>
+					<artifactId>maven-surefire-plugin</artifactId>
+					<version>3.5.2</version>
+				</plugin>
 				<plugin>
 					<groupId>org.springframework.boot</groupId>
 					<artifactId>spring-boot-maven-plugin</artifactId>
@@ -287,6 +308,27 @@
 					<execution>
 						<phase>validate</phase>
 						<inherited>true</inherited>
+					</execution>
+				</executions>
+			</plugin>
+			<!-- 加载根目录 network.properties，使子模块 application.yml 中的 @nacos.addr@ 等占位符可被资源过滤替换 -->
+			<plugin>
+				<groupId>org.codehaus.mojo</groupId>
+				<artifactId>properties-maven-plugin</artifactId>
+				<version>1.2.1</version>
+				<executions>
+					<execution>
+						<id>load-network-properties</id>
+						<phase>initialize</phase>
+						<goals>
+							<goal>read-project-properties</goal>
+						</goals>
+						<configuration>
+							<files>
+								<file>${nacos.properties.file}</file>
+							</files>
+							<quiet>true</quiet>
+						</configuration>
 					</execution>
 				</executions>
 			</plugin>

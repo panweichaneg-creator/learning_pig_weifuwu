@@ -1,5 +1,5 @@
 server:
-  port: ${SERVER_PORT:8010}
+  port: ${SERVER_PORT:@behav.server-port@}
 
 spring:
   application:
@@ -7,10 +7,10 @@ spring:
   cloud:
     nacos:
       discovery:
-        server-addr: ${BI_NACOS_ADDR:10.38.172.216:8848}
-        namespace: ${NACOS_NAMESPACE:public}
-        group: ${NACOS_GROUP:DEFAULT_GROUP}
-        ip: ${BEHAV_DISCOVERY_IP:}
+        server-addr: ${BI_NACOS_ADDR:@nacos.addr@}
+        namespace: ${NACOS_NAMESPACE:@nacos.namespace@}
+        group: ${NACOS_GROUP:@nacos.group@}
+        ip: ${BEHAV_DISCOVERY_IP:@discovery.ip@}
         fail-fast: false
 
 pay-biz:

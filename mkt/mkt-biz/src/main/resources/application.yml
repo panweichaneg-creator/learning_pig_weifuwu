@@ -1,0 +1,19 @@
+server:
+  port: ${MKT_SERVER_PORT:@mkt.server-port@}
+
+spring:
+  application:
+    name: mkt-biz
+  cloud:
+    nacos:
+      discovery:
+        server-addr: ${BI_NACOS_ADDR:@nacos.addr@}
+        namespace: ${NACOS_NAMESPACE:@nacos.namespace@}
+        group: ${NACOS_GROUP:@nacos.group@}
+        ip: ${MKT_DISCOVERY_IP:@discovery.ip@}
+        fail-fast: false
+
+# MKT 通过 Feign + Nacos 调用 BEHAV 用户行为服务，用于按画像定向投放优惠券；
+# 为空时退化为直连 URL 模式（http://host:port）
+behav-biz:
+  url: ${BEHAV_BIZ_URL:}
